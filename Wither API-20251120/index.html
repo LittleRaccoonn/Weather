@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Прогноз погоды</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="card">
+    <div class="header">
+      <h1>Прогноз погоды</h1>
+      <div class="controls">
+        <input
+          id="cityInput"
+          placeholder="Введите город"
+          value="Bishkek"
+        />
+        <button id="searchBtn">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+            <path d="M21 21L16.514 16.506L21 21ZM19 10.5C19 15.194 15.194 19 10.5 19C5.806 19 2 15.194 2 10.5C2 5.806 5.806 2 10.5 2C15.194 2 19 5.806 19 10.5Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div id="loader" class="hidden">Загрузка…</div>
+
+    <section id="result">
+      <!-- Текущая погода -->
+      <div class="current-weather">
+        <div class="location">
+          <h2 id="cityName">Бишкек, Кыргызстан</h2>
+          <div class="date" id="updated">Обновление...</div>
+        </div>
+        <div class="weather-main">
+          <div class="temperature-section">
+            <div class="temp-icon">
+              <span id="weatherEmoji" class="weather-emoji">⛅</span>
+              <span id="temperature" class="temperature">15°</span>
+            </div>
+            <div id="weatherText" class="weather-description">Облачно</div>
+          </div>
+          <div class="weather-details">
+            <div class="detail-item">
+              <span class="detail-icon">💨</span>
+              <div>
+                <div class="detail-label">Ветер</div>
+                <div class="detail-value" id="wind">5 м/с</div>
+              </div>
+            </div>
+            <div class="detail-item">
+              <span class="detail-icon">💧</span>
+              <div>
+                <div class="detail-label">Влажность</div>
+                <div class="detail-value" id="humidity">65%</div>
+              </div>
+            </div>
+            <div class="detail-item">
+              <span class="detail-icon">🌡️</span>
+              <div>
+                <div class="detail-label">Ощущается</div>
+                <div class="detail-value" id="feelsLike">14°</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Восход и закат -->
+      <div class="sun-section">
+        <div class="sun-item">
+          <div class="sun-icon">🌅</div>
+          <div class="sun-info">
+            <div class="sun-label">Восход</div>
+            <div class="sun-time" id="sunrise">06:45</div>
+          </div>
+        </div>
+        <div class="sun-item">
+          <div class="sun-icon">🌇</div>
+          <div class="sun-info">
+            <div class="sun-label">Закат</div>
+            <div class="sun-time" id="sunset">18:30</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Прогноз на 5 дней -->
+      <div class="forecast-section">
+        <h3>Прогноз на 5 дней</h3>
+        <div id="forecast" class="forecast">
+          <!-- Forecast will be loaded here -->
+        </div>
+      </div>
+
+      <div id="error" class="error hidden"></div>
+    </section>
+  </main>
+
+  <footer class="footnote">
+    Данные: <a href="https://open-meteo.com/" target="_blank" rel="noreferrer">Open-Meteo</a>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
